@@ -1,0 +1,25 @@
+{
+  "name": "ai-job-rejection-predictor",
+  "version": "1.0.0",
+  "description": "AI-powered job rejection predictor with explainable predictions and resume optimization",
+  "scripts": {
+    "dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "server:dev": "cd server && npm run dev",
+    "client:dev": "cd client && npm run dev",
+    "server:build": "cd server && npm run build",
+    "client:build": "cd client && npm run build",
+    "server:start": "cd server && npm start",
+    "test": "cd server && npm test",
+    "seed": "cd server && npm run seed",
+    "audit:bias": "cd server && npm run audit:bias"
+  },
+  "keywords": [
+    "ai",
+    "job-application",
+    "resume",
+    "predictor",
+    "machine-learning"
+  ],
+  "author": "",
+  "license": "MIT"
+}
