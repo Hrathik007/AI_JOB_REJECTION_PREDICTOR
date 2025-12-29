@@ -63,14 +63,14 @@ mongod
 docker run -d -p 27017:27017 --name mongodb mongo:7.0
 
 # Terminal 2 - Backend
-cd server
+cd backend
 npm install
 cp .env.example .env
 # Edit .env with your settings
 npm run dev
 
 # Terminal 3 - Frontend
-cd client
+cd frontend
 npm install
 npm run dev
 ```
@@ -82,11 +82,11 @@ npm run dev
 npm install concurrently --save-dev
 
 # Server
-cd server
+cd backend
 npm install
 
 # Client
-cd client
+cd frontend
 npm install
 
 # Then use Option 1 or 2
@@ -94,11 +94,11 @@ npm install
 
 ## ⚙️ Configuration
 
-### Server Environment Variables (`server/.env`)
+### Server Environment Variables (`backend/.env`)
 
 ```bash
 # Copy the example file
-cp server/.env.example server/.env
+cp backend/.env.example backend/.env
 
 # Edit with your values:
 NODE_ENV=development
@@ -114,7 +114,7 @@ MAX_FILE_SIZE=10485760
 # AI_PROVIDER=openai
 ```
 
-### Client Environment Variables (`client/.env`)
+### Client Environment Variables (`frontend/.env`)
 
 ```bash
 # Optional - defaults work with Docker setup
@@ -126,16 +126,16 @@ VITE_API_URL=http://localhost:5000/api
 ### 1. Create Missing Controller Functions
 
 The SETUP_GUIDE.md contains the complete controller code. Copy the implementations for:
-- `server/src/controllers/resumeController.ts`
-- `server/src/controllers/predictionController.ts`
-- `server/src/controllers/applicationController.ts`
-- `server/src/controllers/userController.ts`
+- `backend/src/controllers/resumeController.ts`
+- `backend/src/controllers/predictionController.ts`
+- `backend/src/controllers/applicationController.ts`
+- `backend/src/controllers/userController.ts`
 
 ### 2. Add Sample Data (Optional but Recommended)
 
 Create `sample_data/` directory with example resumes and job descriptions for testing.
 
-### 3. Create Seed Script (`server/src/scripts/seed.ts`)
+### 3. Create Seed Script (`backend/src/scripts/seed.ts`)
 
 ```typescript
 import mongoose from 'mongoose';
@@ -175,7 +175,7 @@ async function seed() {
 seed();
 ```
 
-### 4. Create Bias Audit Script (`server/src/scripts/biasAudit.ts`)
+### 4. Create Bias Audit Script (`backend/src/scripts/biasAudit.ts`)
 
 ```typescript
 import mongoose from 'mongoose';
@@ -210,7 +210,7 @@ biasAudit();
 
 ```bash
 # Run backend tests
-cd server
+cd backend
 npm test
 
 # Check for errors

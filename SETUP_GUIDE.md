@@ -4,7 +4,7 @@ This document contains all the remaining code needed to complete the AI Job Reje
 
 ## Remaining Controllers to Create
 
-### 1. Resume Controller (`server/src/controllers/resumeController.ts`)
+### 1. Resume Controller (`backend/src/controllers/resumeController.ts`)
 
 ```typescript
 import { Response, NextFunction } from 'express';
@@ -82,7 +82,7 @@ export const deleteResume = async (req: AuthRequest, res: Response, next: NextFu
 };
 ```
 
-### 2. Prediction Controller (`server/src/controllers/predictionController.ts`)
+### 2. Prediction Controller (`backend/src/controllers/predictionController.ts`)
 
 ```typescript
 import { Response, NextFunction } from 'express';
@@ -184,7 +184,7 @@ export const getPrediction = async (req: AuthRequest, res: Response, next: NextF
 };
 ```
 
-### 3. Application Controller (`server/src/controllers/applicationController.ts`)
+### 3. Application Controller (`backend/src/controllers/applicationController.ts`)
 
 ```typescript
 import { Response, NextFunction } from 'express';
@@ -276,7 +276,7 @@ export const deleteApplication = async (req: AuthRequest, res: Response, next: N
 };
 ```
 
-### 4. User Controller (`server/src/controllers/userController.ts`)
+### 4. User Controller (`backend/src/controllers/userController.ts`)
 
 ```typescript
 import { Response, NextFunction } from 'express';
@@ -365,7 +365,7 @@ export const getUserStats = async (req: AuthRequest, res: Response, next: NextFu
 
 ## Frontend Setup
 
-### 1. Create `client/package.json`:
+### 1. Create `frontend/package.json`:
 
 ```json
 {
@@ -397,7 +397,7 @@ export const getUserStats = async (req: AuthRequest, res: Response, next: NextFu
 }
 ```
 
-### 2. Create `client/vite.config.ts`:
+### 2. Create `frontend/vite.config.ts`:
 
 ```typescript
 import { defineConfig } from 'vite';
@@ -417,7 +417,7 @@ export default defineConfig({
 });
 ```
 
-### 3. Create `client/tailwind.config.js`:
+### 3. Create `frontend/tailwind.config.js`:
 
 ```javascript
 /** @type {import('tailwindcss').Config} */
@@ -430,7 +430,7 @@ export default {
 };
 ```
 
-### 4. Create `client/Dockerfile`:
+### 4. Create `frontend/Dockerfile`:
 
 ```dockerfile
 FROM node:20-alpine
@@ -455,9 +455,9 @@ Create sample resume and job files in `sample_data/` directory (see templates be
 
 1. Copy all controller code above into respective files
 2. Run `chmod +x setup.sh && ./setup.sh`
-3. Run `cd server && npm install`
-4. Run `cd client && npm install`
-5. Copy `server/.env.example` to `server/.env`
+3. Run `cd backend && npm install`
+4. Run `cd frontend && npm install`
+5. Copy `backend/.env.example` to `backend/.env`
 6. Start with `docker-compose up` or run locally
 
 For the complete React frontend implementation, refer to the standard patterns for:

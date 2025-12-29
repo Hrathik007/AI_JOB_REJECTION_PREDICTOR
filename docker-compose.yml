@@ -18,7 +18,7 @@ services:
 
   server:
     build:
-      context: ./server
+      context: ./backend
       dockerfile: Dockerfile
     container_name: job-predictor-server
     restart: unless-stopped
@@ -35,7 +35,7 @@ services:
       RATE_LIMIT_WINDOW_MS: 900000
       RATE_LIMIT_MAX_REQUESTS: 100
     volumes:
-      - ./server:/app
+      - ./backend:/app
       - /app/node_modules
       - uploads-data:/app/uploads
     depends_on:
@@ -45,7 +45,7 @@ services:
 
   client:
     build:
-      context: ./client
+      context: ./frontend
       dockerfile: Dockerfile
     container_name: job-predictor-client
     restart: unless-stopped
@@ -54,7 +54,7 @@ services:
     environment:
       VITE_API_URL: http://localhost:5000/api
     volumes:
-      - ./client:/app
+      - ./frontend:/app
       - /app/node_modules
     depends_on:
       - server

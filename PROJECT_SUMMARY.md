@@ -23,10 +23,10 @@ Your comprehensive full-stack application has been successfully scaffolded!
 
 #### Backend Server (30+ files)
 **Configuration:**
-- ✅ server/package.json
-- ✅ server/tsconfig.json
-- ✅ server/.env.example
-- ✅ server/Dockerfile
+- ✅ backend/package.json
+- ✅ backend/tsconfig.json
+- ✅ backend/.env.example
+- ✅ backend/Dockerfile
 
 **Models (5):**
 - ✅ User.ts
@@ -67,13 +67,13 @@ Your comprehensive full-stack application has been successfully scaffolded!
 
 #### Frontend Client (15+ files)
 **Configuration:**
-- ✅ client/package.json
-- ✅ client/vite.config.ts
-- ✅ client/tsconfig.json
-- ✅ client/tailwind.config.js
-- ✅ client/postcss.config.js
-- ✅ client/Dockerfile
-- ✅ client/index.html
+- ✅ frontend/package.json
+- ✅ frontend/vite.config.ts
+- ✅ frontend/tsconfig.json
+- ✅ frontend/tailwind.config.js
+- ✅ frontend/postcss.config.js
+- ✅ frontend/Dockerfile
+- ✅ frontend/index.html
 
 **Pages (5):**
 - ✅ Login.tsx
@@ -102,7 +102,7 @@ Your comprehensive full-stack application has been successfully scaffolded!
 
 ```bash
 # Server
-cd server
+cd backend
 npm install
 
 # Client
@@ -113,7 +113,7 @@ npm install
 ### 2. Configure Environment
 
 ```bash
-cd server
+cd backend
 cp .env.example .env
 # Edit .env with your MongoDB URI and JWT secret
 ```
@@ -121,10 +121,10 @@ cp .env.example .env
 ### 3. Copy Missing Controller Implementations
 
 Open `SETUP_GUIDE.md` and copy the complete implementations for:
-- `server/src/controllers/resumeController.ts`
-- `server/src/controllers/predictionController.ts`
-- `server/src/controllers/applicationController.ts`
-- `server/src/controllers/userController.ts`
+- `backend/src/controllers/resumeController.ts`
+- `backend/src/controllers/predictionController.ts`
+- `backend/src/controllers/applicationController.ts`
+- `backend/src/controllers/userController.ts`
 
 These are fully implemented in the guide - just copy/paste them into the files.
 
@@ -141,10 +141,10 @@ docker-compose up -d
 mongod
 
 # Terminal 2 - Server
-cd server && npm run dev
+cd backend && npm run dev
 
 # Terminal 3 - Client
-cd client && npm run dev
+cd frontend && npm run dev
 ```
 
 ---
@@ -229,7 +229,7 @@ AI_Job_Rejection_predictor/
 ├── docker-compose.yml (✅ Multi-container setup)
 ├── postman_collection.json (✅ API testing)
 │
-├── server/ (Backend)
+├── backend/ (Backend)
 │   ├── src/
 │   │   ├── app.ts (✅ Express app)
 │   │   ├── models/ (✅ 5 Mongoose models)
@@ -241,7 +241,7 @@ AI_Job_Rejection_predictor/
 │   ├── package.json (✅)
 │   └── tsconfig.json (✅)
 │
-└── client/ (Frontend)
+└── frontend/ (Frontend)
     ├── src/
     │   ├── pages/ (✅ 6 pages)
     │   ├── components/ (✅ 2 components)
@@ -263,7 +263,7 @@ The TypeScript errors you see are **EXPECTED** because:
 2. Some controller implementations need to be copied from SETUP_GUIDE.md
 
 ### To Fix All Errors:
-1. Run `npm install` in both `server/` and `client/`
+1. Run `npm install` in both `backend/` and `frontend/`
 2. Copy the 4 controller implementations from SETUP_GUIDE.md
 3. All errors will resolve!
 

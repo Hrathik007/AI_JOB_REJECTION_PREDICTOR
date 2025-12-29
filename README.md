@@ -30,14 +30,14 @@ An AI-powered application that predicts the probability of job application rejec
 
 ```
 .
-├── client/                 # React frontend
+├── frontend/               # React frontend
 │   ├── src/
 │   │   ├── pages/         # Upload, JobInput, Result, Dashboard
-│   │   ├── components/    # TrafficLight, AttributionChart, BulletRewrite
+│   │   ├── components/    # TrafficLight, Layout
 │   │   ├── api/           # API client wrappers
 │   │   └── App.tsx
 │   └── package.json
-├── server/                 # Express backend
+├── backend/                # Express backend
 │   ├── src/
 │   │   ├── controllers/   # Request handlers
 │   │   ├── routes/        # API routes
@@ -86,7 +86,7 @@ docker-compose exec server npm run seed
 
 ```bash
 # Install dependencies for both client and server
-cd server && npm install
+cd backend && npm install
 cd ../client && npm install
 
 # Set up environment variables
@@ -173,7 +173,7 @@ npm run dev
 
 ```bash
 # Run unit tests
-cd server
+cd backend
 npm test
 
 # Run with coverage
